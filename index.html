@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Dosage RHF</title>
+    
+  </head>
+  <body>
+    <div class="container"></div>
+    <header>
+      <img src="assets/svg/logots.svg" alt="MusaabK99 logo" />
+      <nav class="navigation">
+        <ul>
+          <li><a href="#aboutMe">Equipements</a></li>
+          <li><a href="#MyWorks">Calculator</a></li>
+          <li><a href="#contactMe">Ideas</a></li>
+        </ul>
+      </nav>
+    </header>
+    <hr />
+
+    <section class="hero">
+      <img class="arrow" src="assets/svg/arrow.svg" alt="arrow" />
+      <div class="heroSub">
+        <h1 class="name">Dosage calculator of chimecals products</h1>
+        <h1 class="title">HSM / RHF operators</h1>
+        <div class="heroBtns">
+        
+        </div>
+      </div>
+      <img src="assets/svg/tank.svg" alt="hero image" class="heroImg" />
+    </section>
+
+    <section class="aboutMe" id="aboutMe">
+      <img
+        src="assets/svg/AboutMe.svg"
+        alt="aboutMe image"
+        class="aboutMeImg"
+      />
+      <div class="textContainer">
+        <div class="textTitle">
+          <h1 class="aboutName">Equipements</h1>
+          <h1 class="aboutTitle">Dosage</h1>
+          <img src="assets/svg/lightbulb.svg" alt="ligh" class="light" />
+        </div>
+        <p class="aboutMePar">
+          NOT YET
+        </p>
+      </div>
+    </section>
+
+    <section class="works" id="MyWorks">
+     <html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة مستوى المحلول الكيميائي في الخزان</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#222831;
+    padding:30px;
+    text-align:center;
+}
+.container{
+    background:white;
+    max-width:500px;
+    margin:auto;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+input,button{
+    padding:10px;
+    font-size:18px;
+    margin:10px;
+    width:80%;
+}
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{
+    background:#b30000;
+}
+.result{
+    margin-top:20px;
+    font-size:20px;
+    color:#333;
+}
+</style>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="container">
+    <h2>حاسبة حجم المحلول الكيميائي في الخزان</h2>
+
+    <input type="number" id="levelInput" placeholder="أدخل مستوى المحلول الكيميائي من المؤشر (سم)">
+    
+    <button onclick="calculateTank()">احسب</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateTank(){
+    let inputLevel = parseFloat(document.getElementById("levelInput").value);
+
+    if(isNaN(inputLevel)){
+        document.getElementById("result").innerHTML = "يرجى إدخال رقم صحيح";
+        return;
+    }
+
+    let height = inputLevel + 23; // الارتفاع الحقيقي
+    let radius = 53; // نصف القطر سم
+
+    // الحجم بالسنتيمتر المكعب
+    let volumeCm3 = Math.PI * Math.pow(radius,2) * height;
+
+    // التحويل إلى لتر
+    let volumeLiters = volumeCm3 / 1000;
+
+    document.getElementById("result").innerHTML =
+        "الارتفاع الحقيقي: " + height.toFixed(2) + " سم<br>" +
+        "حجم المحلول الكيميائي: " + volumeLiters.toFixed(2) + " لتر";
+}
+</script>
+
+</body>
+ 
+    <hr />
+    <footer>
+      <p>Built by RHF OPERATOR ALGERIA.</p>
+    </footer>
+  </body>
+</html>
